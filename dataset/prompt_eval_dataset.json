@@ -1,0 +1,146 @@
+[
+  {
+    "id": "DS-01",
+    "query": "Hello!",
+    "expected_intent": "conversational",
+    "expected_languages": [],
+    "expected_enhanced": false,
+    "mode": "text",
+    "notes": "Simple greeting must be preserved without unnecessary rewriting."
+  },
+  {
+    "id": "DS-02",
+    "query": "Write a Python function to check if a string is a palindrome.",
+    "expected_intent": "code_generation",
+    "expected_languages": ["python"],
+    "expected_enhanced": true,
+    "mode": "text",
+    "notes": "Code generation request in Python."
+  },
+  {
+    "id": "DS-03",
+    "query": "Build a JavaScript debounce helper with TypeScript types.",
+    "expected_intent": "code_generation",
+    "expected_languages": ["javascript", "typescript"],
+    "expected_enhanced": true,
+    "mode": "text",
+    "notes": "Multi-language JS/TS code generation."
+  },
+  {
+    "id": "DS-04",
+    "query": "Fix this Flask CORS error when calling /api/chat from port 5500.",
+    "expected_intent": "debugging",
+    "expected_languages": ["flask"],
+    "expected_enhanced": false,
+    "mode": "text",
+    "notes": "Debugging query mentioning Flask."
+  },
+  {
+    "id": "DS-05",
+    "query": "Explain how WebSockets differ from HTTP polling in simple terms.",
+    "expected_intent": "explanation",
+    "expected_languages": [],
+    "expected_enhanced": false,
+    "mode": "text",
+    "notes": "Conceptual explanation request."
+  },
+  {
+    "id": "DS-06",
+    "query": "Teach me SQL joins step by step with practical examples.",
+    "expected_intent": "educational",
+    "expected_languages": ["sql"],
+    "expected_enhanced": false,
+    "mode": "text",
+    "notes": "Educational query with SQL context."
+  },
+  {
+    "id": "DS-07",
+    "query": "Compare Docker containers and virtual machines for cloud deployment.",
+    "expected_intent": "explanation",
+    "expected_languages": [],
+    "expected_enhanced": false,
+    "mode": "text",
+    "notes": "Technical comparison request."
+  },
+  {
+    "id": "DS-08",
+    "query": "Summarize the key takeaways from this quarterly PDF report in bullet points.",
+    "expected_intent": "summarization",
+    "expected_languages": [],
+    "expected_enhanced": false,
+    "mode": "document",
+    "notes": "Document summarization query."
+  },
+  {
+    "id": "DS-09",
+    "query": "What is the capital city of Japan and what is its population?",
+    "expected_intent": "general_knowledge",
+    "expected_languages": [],
+    "expected_enhanced": false,
+    "mode": "text",
+    "notes": "General factual knowledge query."
+  },
+  {
+    "id": "DS-10",
+    "query": "Write a SQL query to find the top 5 customers by total revenue.",
+    "expected_intent": "code_generation",
+    "expected_languages": ["sql"],
+    "expected_enhanced": true,
+    "mode": "text",
+    "notes": "SQL code generation query."
+  },
+  {
+    "id": "DS-11",
+    "query": "Explain the architecture shown in this system diagram image.",
+    "expected_intent": "explanation",
+    "expected_languages": [],
+    "expected_enhanced": false,
+    "mode": "vision",
+    "notes": "Image vision architecture understanding."
+  },
+  {
+    "id": "DS-12",
+    "query": "Why is my Python script raising KeyError on line 14?",
+    "expected_intent": "debugging",
+    "expected_languages": ["python"],
+    "expected_enhanced": false,
+    "mode": "text",
+    "notes": "Python debugging prompt."
+  },
+  {
+    "id": "DS-13",
+    "query": "Explain database indexing and B-Tree time complexity.",
+    "expected_intent": "explanation",
+    "expected_languages": [],
+    "expected_enhanced": false,
+    "mode": "text",
+    "notes": "Technical database concept explanation."
+  },
+  {
+    "id": "DS-14",
+    "query": "Create a responsive HTML and CSS navigation bar snippet.",
+    "expected_intent": "code_generation",
+    "expected_languages": ["html", "css"],
+    "expected_enhanced": true,
+    "mode": "text",
+    "notes": "Frontend HTML/CSS snippet generation."
+  },
+  {
+    "id": "DS-15",
+    "query": "Give me a quick 3-bullet summary of REST API best practices.",
+    "expected_intent": "summarization",
+    "expected_languages": [],
+    "expected_enhanced": false,
+    "mode": "voice",
+    "notes": "Voice-friendly concise summary."
+  },
+  {
+    "id": "DS-16",
+    "query": "How does OAuth 2.0 authorization code flow improve security?",
+    "expected_intent": "explanation",
+    "expected_languages": [],
+    "expected_enhanced": false,
+    "mode": "text",
+    "notes": "Security technical explanation."
+  }
+]

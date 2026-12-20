@@ -1,0 +1,17 @@
+id,query,expected_intent,expected_languages,expected_enhanced,mode,notes
+DS-01,Hello!,conversational,,False,text,Simple greeting must be preserved without unnecessary rewriting.
+DS-02,Write a Python function to check if a string is a palindrome.,code_generation,python,True,text,Code generation request in Python.
+DS-03,Build a JavaScript debounce helper with TypeScript types.,code_generation,javascript;typescript,True,text,Multi-language JS/TS code generation.
+DS-04,Fix this Flask CORS error when calling /api/chat from port 5500.,debugging,flask,False,text,Debugging query mentioning Flask.
+DS-05,Explain how WebSockets differ from HTTP polling in simple terms.,explanation,,False,text,Conceptual explanation request.
+DS-06,Teach me SQL joins step by step with practical examples.,educational,sql,False,text,Educational query with SQL context.
+DS-07,Compare Docker containers and virtual machines for cloud deployment.,explanation,,False,text,Technical comparison request.
+DS-08,Summarize the key takeaways from this quarterly PDF report in bullet points.,summarization,,False,document,Document summarization query.
+DS-09,What is the capital city of Japan and what is its population?,general_knowledge,,False,text,General factual knowledge query.
+DS-10,Write a SQL query to find the top 5 customers by total revenue.,code_generation,sql,True,text,SQL code generation query.
+DS-11,Explain the architecture shown in this system diagram image.,explanation,,False,vision,Image vision architecture understanding.
+DS-12,Why is my Python script raising KeyError on line 14?,debugging,python,False,text,Python debugging prompt.
+DS-13,Explain database indexing and B-Tree time complexity.,explanation,,False,text,Technical database concept explanation.
+DS-14,Create a responsive HTML and CSS navigation bar snippet.,code_generation,html;css,True,text,Frontend HTML/CSS snippet generation.
+DS-15,Give me a quick 3-bullet summary of REST API best practices.,summarization,,False,voice,Voice-friendly concise summary.
+DS-16,How does OAuth 2.0 authorization code flow improve security?,explanation,,False,text,Security technical explanation.

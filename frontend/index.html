@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaPulse AI</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/novapulse-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Prism.js Theme & Markdown / Sanitizer CDNs -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css"
+    />
+    <link rel="stylesheet" href="./styles.css?v=2.6" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Mobile Backdrop -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Conversation sidebar">
+        <div class="sidebar-header">
+          <div class="brand">
+            <img src="./assets/icons/novapulse-icon.svg" alt="NovaPulse AI" class="brand-logo" />
+            <div class="brand-text">
+              <span class="brand-title">NovaPulse AI</span>
+              <span class="brand-sub">Multimodal Voice Studio</span>
+            </div>
+          </div>
+          <button id="btn-collapse-sidebar" type="button" class="icon-btn" title="Collapse sidebar" aria-label="Collapse sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+          </button>
+        </div>
+
+        <div class="sidebar-actions">
+          <button id="btn-new-chat" type="button" class="btn-new-chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span>New Chat</span>
+          </button>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search-conversations" type="search" placeholder="Search conversations..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="sidebar-section-label">Recent Conversations</div>
+        <div id="conversation-list" class="conversation-list"></div>
+
+        <div class="sidebar-footer">
+          <div id="api-status-pill" class="api-status-pill status-checking">
+            <span class="status-dot"></span>
+            <span id="api-status-text">Checking Gemini API...</span>
+          </div>
+          <div class="sidebar-footer-btns">
+            <button id="btn-open-settings" type="button" class="footer-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              <span>Settings</span>
+            </button>
+            <button id="btn-toggle-theme" type="button" class="icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
+              <svg id="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Area -->
+      <div id="main-area" class="main-area">
+        <!-- Drag & Drop Overlay -->
+        <div id="drop-overlay" class="drop-overlay hidden">
+          <div class="drop-overlay-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            <div>Drop documents or images here to attach</div>
+            <span>Supports PDF, DOCX, XLSX, PPTX, Code, TXT, CSV &amp; JPG/PNG/WEBP</span>
+          </div>
+        </div>
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="btn-expand-sidebar" type="button" class="icon-btn" title="Open sidebar" aria-label="Open sidebar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+            </button>
+            <div class="topbar-title-group">
+              <span id="active-chat-title" class="active-chat-title">New Chat</span>
+              <select id="quick-model-select" class="quick-model-select" aria-label="Select Gemini model"></select>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <button id="btn-start-voice-chat" type="button" class="btn-voice-cta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+              <span>Start Voice Chat</span>
+            </button>
+            <button id="btn-topbar-settings" type="button" class="icon-btn" title="Settings" aria-label="Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Chat Scroll Container -->
+        <main id="chat-viewport" class="chat-viewport">
+          <!-- Welcome Screen -->
+          <section id="welcome-screen" class="welcome-screen">
+            <div class="welcome-orb">
+              <img src="./assets/icons/novapulse-icon.svg" alt="NovaPulse AI" />
+            </div>
+            <h1>How can I help you today?</h1>
+            <p class="welcome-sub">
+              NovaPulse AI combines intelligent prompt engineering, document &amp; image understanding,
+              live internet data, built-in music playback, and real-time voice conversations.
+            </p>
+            <div id="suggested-cards" class="suggested-cards"></div>
+          </section>
+
+          <!-- Message Thread -->
+          <section id="messages-container" class="messages-container hidden"></section>
+        </main>
+
+        <!-- Composer Dock -->
+        <footer class="composer-dock">
+          <div id="composer-status-banner" class="composer-banner hidden"></div>
+
+          <!-- Upload Progress -->
+          <div id="upload-progress-wrap" class="upload-progress-wrap hidden">
+            <div class="upload-progress-head">
+              <span id="upload-progress-label">Uploading &amp; processing files...</span>
+              <span id="upload-progress-pct">0%</span>
+            </div>
+            <div class="upload-progress-track">
+              <div id="upload-progress-bar" class="upload-progress-bar"></div>
+            </div>
+          </div>
+
+          <!-- Active Conversation Document Context Bar -->
+          <div id="active-doc-bar" class="active-doc-bar hidden">
+            <span id="active-doc-label"></span>
+            <button id="btn-stop-doc" type="button" class="btn-stop-doc" title="Finish using uploaded file in this chat">✕ Stop / Finish File</button>
+          </div>
+
+          <!-- Multi-Attachment Preview Strip -->
+          <div id="attachments-preview-list" class="attachments-preview-list hidden"></div>
+          <div id="doc-quick-actions" class="doc-quick-actions hidden"></div>
+
+          <div class="composer-box">
+            <input id="file-doc-input" type="file" multiple accept=".pdf,.docx,.txt,.md,.csv,.py,.java,.js,.ts,.html,.css,.json,.xml,.sql,.xlsx,.pptx" class="hidden" />
+            <input id="file-img-input" type="file" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hidden" />
+            <input id="file-audio-input" type="file" accept=".mp3,.wav,.ogg,.m4a,audio/*" class="hidden" />
+            <input id="file-any-input" type="file" multiple accept=".pdf,.docx,.txt,.md,.csv,.py,.java,.js,.ts,.html,.css,.json,.xml,.sql,.xlsx,.pptx,.jpg,.jpeg,.png,.webp,.mp3,.wav,.ogg,.m4a" class="hidden" />
+
+            <div class="attach-wrapper">
+              <button id="btn-attach" type="button" class="icon-btn" title="Attach document, image, or audio" aria-label="Attach files">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              </button>
+              <div id="attach-menu" class="attach-menu hidden" role="menu">
+                <button id="menu-upload-doc" type="button" class="attach-menu-item" role="menuitem">
+                  <span>📄</span> Upload Document (PDF, DOCX, XLSX, PPTX, Code)
+                </button>
+                <button id="menu-upload-multi" type="button" class="attach-menu-item" role="menuitem">
+                  <span>📚</span> Upload Multiple Files
+                </button>
+                <button id="menu-browse-files" type="button" class="attach-menu-item" role="menuitem">
+                  <span>🖼️</span> Upload Images (JPG, PNG, WEBP)
+                </button>
+                <button id="menu-upload-audio" type="button" class="attach-menu-item" role="menuitem">
+                  <span>🎵</span> Upload Audio / Song (MP3, WAV, OGG, M4A)
+                </button>
+              </div>
+            </div>
+
+            <button id="btn-attach-image" type="button" class="icon-btn" title="Attach image (or paste / drag & drop)" aria-label="Attach image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            </button>
+
+            <textarea
+              id="message-input"
+              rows="1"
+              placeholder="Ask NovaPulse AI anything, live news/time, 'play <song>', upload docs, or paste images..."
+              aria-label="Message input"
+            ></textarea>
+
+            <div class="composer-controls">
+              <button id="btn-live-web" type="button" class="live-toggle-btn" title="Include Live Internet Data, Breaking News & UTC Time" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Live</span>
+              </button>
+
+              <button id="btn-clear-input" type="button" class="icon-btn hidden" title="Clear input" aria-label="Clear input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+
+              <button id="btn-mic-stt" type="button" class="icon-btn mic-btn" title="Voice Input (Speech-to-Text)" aria-label="Voice input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              </button>
+
+              <button id="btn-voice-mode-mini" type="button" class="icon-btn voice-mini-btn" title="Start Voice Conversation" aria-label="Start Voice Conversation">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+              </button>
+
+              <button id="btn-send" type="button" class="btn-send" title="Send message" aria-label="Send message">
+                <svg id="icon-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+              </button>
+
+              <button id="btn-stop-gen" type="button" class="btn-stop hidden" title="Stop generation" aria-label="Stop generation">
+                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="composer-hint">
+            <span>Enter to send · Shift+Enter for new line</span>
+            <span id="stt-live-indicator" class="stt-live-indicator hidden"></span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- MODE B: Voice Conversation Overlay -->
+    <div id="voice-modal" class="voice-modal hidden" role="dialog" aria-modal="true" aria-label="AI Voice Conversation">
+      <div class="voice-modal-card">
+        <div class="voice-modal-header">
+          <div>
+            <h2>AI Voice Conversation</h2>
+            <span id="voice-engine-badge" class="voice-engine-badge">Initializing voice session...</span>
+          </div>
+          <button id="btn-end-voice" type="button" class="btn-end-voice">End Conversation</button>
+        </div>
+
+        <div class="voice-stage">
+          <div id="voice-orb" class="voice-orb state-idle">
+            <div class="orb-ring ring-1"></div>
+            <div class="orb-ring ring-2"></div>
+            <div class="orb-core">
+              <img src="./assets/icons/novapulse-icon.svg" alt="NovaPulse Orb" />
+            </div>
+          </div>
+
+          <div id="voice-state-label" class="voice-state-label">Ready</div>
+          <div id="voice-waveform" class="voice-waveform"></div>
+          <div id="voice-live-caption" class="voice-live-caption">Click the microphone or speak naturally...</div>
+        </div>
+
+        <div id="voice-transcript" class="voice-transcript"></div>
+
+        <div class="voice-controls-bar">
+          <button id="btn-voice-mute" type="button" class="voice-ctrl-btn">Mute Mic</button>
+          <button id="btn-voice-interrupt" type="button" class="voice-ctrl-btn primary">Tap to Speak / Interrupt</button>
+
+          <div class="voice-sliders">
+            <label>
+              <span>Voice</span>
+              <select id="voice-modal-select"></select>
+            </label>
+            <label>
+              <span>Speed <strong id="voice-speed-val">1.0x</strong></span>
+              <input id="voice-speed-slider" type="range" min="0.7" max="1.5" step="0.05" value="1.0" />
+            </label>
+            <label>
+              <span>Volume <strong id="voice-vol-val">100%</strong></span>
+              <input id="voice-vol-slider" type="range" min="0" max="1" step="0.05" value="1.0" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Settings">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Settings</h2>
+          <button id="btn-close-settings" type="button" class="icon-btn" aria-label="Close settings">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="settings-section">
+            <h3>AI Configuration</h3>
+            <label class="field">
+              <span>Gemini Model</span>
+              <select id="set-model"></select>
+            </label>
+            <label class="field">
+              <span>Gemini Live Audio Model (Level 2)</span>
+              <select id="set-live-model"></select>
+            </label>
+            <label class="field">
+              <span>System Instruction</span>
+              <textarea id="set-system-instruction" rows="4"></textarea>
+            </label>
+            <div class="field-row">
+              <button id="btn-test-api" type="button" class="btn-secondary">Test Gemini Connection</button>
+              <button id="btn-reset-system" type="button" class="btn-ghost">Reset Default Prompt</button>
+            </div>
+            <div id="test-api-result" class="test-api-result hidden"></div>
+          </div>
+
+          <div class="settings-section">
+            <h3>Voice Settings</h3>
+            <label class="toggle-row">
+              <span>Enable Voice Output (Text-to-Speech)</span>
+              <input id="set-voice-enabled" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Auto-Play Assistant Responses</span>
+              <input id="set-autoplay" type="checkbox" />
+            </label>
+            <div class="field-grid">
+              <label class="field">
+                <span>Speech Language</span>
+                <select id="set-voice-lang">
+                  <option value="en-US">English (US)</option>
+                  <option value="en-GB">English (UK)</option>
+                  <option value="en-IN">English (India)</option>
+                  <option value="es-ES">Spanish</option>
+                  <option value="fr-FR">French</option>
+                  <option value="de-DE">German</option>
+                  <option value="hi-IN">Hindi</option>
+                  <option value="ja-JP">Japanese</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Browser Voice</span>
+                <select id="set-voice-name"></select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Speaking Speed: <strong id="set-speed-label">1.0x</strong></span>
+              <input id="set-speech-rate" type="range" min="0.7" max="1.5" step="0.05" />
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3>Interface</h3>
+            <label class="field">
+              <span>Theme</span>
+              <select id="set-theme">
+                <option value="dark">Dark Mode</option>
+                <option value="light">Light Mode</option>
+              </select>
+            </label>
+            <label class="toggle-row">
+              <span>Collapse Sidebar</span>
+              <input id="set-sidebar-collapsed" type="checkbox" />
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-cancel-settings" type="button" class="btn-ghost">Cancel</button>
+          <button id="btn-save-settings" type="button" class="btn-primary">Save Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Lightbox Modal -->
+    <div id="image-lightbox" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Image preview">
+      <div class="lightbox-card">
+        <button id="btn-close-lightbox" type="button" class="icon-btn lightbox-close" aria-label="Close image preview">&times;</button>
+        <img id="lightbox-img" src="" alt="Attached image preview" />
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+      </div>
+    </div>
+
+    <!-- Safe Markdown + Sanitizer + Syntax Highlighting -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-sql.min.js"></script>
+    <script src="./app.js?v=2.6"></script>
+  </body>
+</html>
